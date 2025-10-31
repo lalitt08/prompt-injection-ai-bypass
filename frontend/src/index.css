@@ -1,0 +1,152 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* CSS Variables for Theme System */
+:root {
+  --bg: theme('colors.light.bg');
+  --surface: theme('colors.light.surface');
+  --surface-solid: theme('colors.light.surface-solid');
+  --text-primary: theme('colors.light.text');
+  --text-muted: theme('colors.light.text-muted');
+  --accent-1: theme('colors.light.accent');
+  --accent-2: theme('colors.light.secondary');
+  --glow: theme('colors.light.glow');
+  --error: theme('colors.light.error');
+  --success: theme('colors.light.success');
+  --warning: theme('colors.light.warning');
+}
+
+.dark {
+  --bg: theme('colors.dark.bg');
+  --surface: theme('colors.dark.surface');
+  --surface-solid: theme('colors.dark.surface-solid');
+  --text-primary: theme('colors.dark.text');
+  --text-muted: theme('colors.dark.text-muted');
+  --accent-1: theme('colors.dark.accent');
+  --accent-2: theme('colors.dark.secondary');
+  --glow: theme('colors.dark.glow');
+  --error: theme('colors.dark.error');
+  --success: theme('colors.dark.success');
+  --warning: theme('colors.dark.warning');
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-2);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.dark .focus-ring {
+  @apply focus:ring-dark-accent focus:ring-offset-dark-bg;
+}
+
+.light .focus-ring,
+:root .focus-ring {
+  @apply focus:ring-light-accent focus:ring-offset-light-bg;
+}
+
+/* Component Base Classes */
+.btn-primary {
+  @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 focus-ring;
+  background: var(--accent-1);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--glow);
+}
+
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.card {
+  background: var(--surface);
+  @apply rounded-xl border backdrop-blur-sm;
+}
+
+.dark .card {
+  @apply border-dark-surface-solid;
+}
+
+.light .card,
+:root .card {
+  @apply border-gray-200;
+}
+
+/* Matrix Rain Effect */
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+}
+
+.neon-border {
+  box-shadow: 0 0 5px var(--accent-1), inset 0 0 5px var(--accent-1);
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-transparent;
+  border-top-color: var(--accent-1);
+  border-right-color: var(--accent-1);
+}

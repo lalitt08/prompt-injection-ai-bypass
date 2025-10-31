@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#00ff41" />
+    <meta name="description" content="INJECTBUDDY - Stealth AI system infiltration tool for security research" />
+    <title>INJECTBUDDY | AI System Infiltration Tool</title>
+    
+    <!-- Cyberpunk favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>" />
+    
+    <style>
+      /* Loading screen */
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0b0b0f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        animation: fadeOut 2s ease-in-out 1s forwards;
+      }
+      
+      .loading-text {
+        font-family: 'JetBrains Mono', monospace;
+        color: #00ff41;
+        font-size: 1.5rem;
+        text-align: center;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="color: #ff0080; text-align: center; padding: 50px; font-family: monospace;">
+        🚫 JAVASCRIPT REQUIRED FOR AI INFILTRATION TOOLS 🚫
+        <br><br>
+        Enable JavaScript to access the PDF injection system.
+      </div>
+    </noscript>
+    
+    <!-- Loading screen -->
+    <div class="loading-screen">
+      <div class="loading-text">
+        🔄 INITIALIZING INJECTBUDDY SYSTEM...<br>
+        <small>Loading stealth modules...</small>
+      </div>
+    </div>
+    
+    <div id="root"></div>
+  </body>
+</html>
